@@ -108,6 +108,15 @@ equipos** (el despliegue real está en el README principal: [Ruta A](../README.m
 = nube, [Ruta B](../README.md#4-ruta-b--todo-en-tu-servidor-producción) = tu
 servidor).
 
+Requisitos: Node.js, Docker Desktop arrancado y el código clonado. Si partes
+de cero:
+
+```bash
+git clone -b openresource https://github.com/Javiersusin/gestion-reserva-espacios.git
+cd gestion-reserva-espacios
+npm install
+```
+
 1. Arranca la base de datos local y los datos de prueba:
 
    ```bash
@@ -121,8 +130,9 @@ servidor).
    VITE_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
    ```
 
-2. Copia `.env.example` a `.env` y pega esas dos líneas (más el nombre del
-   pueblo si quieres).
+2. Copia `.env.example` a `.env`, pega esas dos líneas y pon
+   `VITE_SITE_URL=http://localhost:8080` (el valor de ejemplo apunta al 5173
+   de desarrollo).
 
 3. Arranca la web:
 

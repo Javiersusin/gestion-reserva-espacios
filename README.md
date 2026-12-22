@@ -258,7 +258,7 @@ docker compose version
 ### B4. Sube el código
 
 ```bash
-git clone https://github.com/TU-USUARIO/TU-REPO.git /opt/espacios
+git clone -b openresource https://github.com/Javiersusin/gestion-reserva-espacios.git /opt/espacios
 ```
 
 > No hace falta Node.js en el servidor: la imagen Docker compila la web.
@@ -600,7 +600,7 @@ Copia `.env.example` a `.env`:
 |---|---|---|
 | `VITE_NOMBRE_PUEBLO` | No (por defecto `Ansó`) | Nombre del pueblo |
 | `VITE_CODIGO_POSTAL` | No (por defecto `22728`) | Filtro de vecinos |
-| `VITE_EMAIL_AYUNTAMIENTO` | No (por defecto `ayuntamiento@anso.es`) | Contacto |
+| `VITE_EMAIL_AYUNTAMIENTO` | No (por defecto `ayunta@anso.es`) | Contacto |
 | `VITE_SUPABASE_URL` | **Sí** | Ruta A: `https://xxxx.supabase.co` · Ruta B: `https://tupueblo.es` |
 | `VITE_SUPABASE_ANON_KEY` | **Sí** | Clave pública de Supabase (la da supabase.com o tu `ANON_KEY`) |
 | `VITE_SITE_URL` | Recomendado | Dominio público (Ruta A: `https://TU-REPO.vercel.app` · Ruta B: `https://tupueblo.es`) |

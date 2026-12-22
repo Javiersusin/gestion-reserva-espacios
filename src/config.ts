@@ -7,7 +7,7 @@
  *
  *   VITE_NOMBRE_PUEBLO          → "Ansó"
  *   VITE_CODIGO_POSTAL          → "22728"   (filtra el padrón de usuarios)
- *   VITE_EMAIL_AYUNTAMIENTO     → "ayuntamiento@anso.es"
+ *   VITE_EMAIL_AYUNTAMIENTO     → "ayunta@anso.es"
  *   VITE_SITE_URL               → dominio público (SEO / auth redirects)
  *
  * Los valores por defecto son los de Ansó, de modo que la app sigue
@@ -31,7 +31,7 @@ export const marca = `${nombrePueblo} espacios`;
 export const codigoPostal = read("VITE_CODIGO_POSTAL", "22728");
 
 /** Email del ayuntamiento (solicitudes, contactos). */
-export const emailAyuntamiento = read("VITE_EMAIL_AYUNTAMIENTO", "ayuntamiento@anso.es");
+export const emailAyuntamiento = read("VITE_EMAIL_AYUNTAMIENTO", "ayuntamient@anso.es");
 
 /** Ej. "Ayuntamiento de Ansó", usado en los textos de fianza. */
 export const nombreAyuntamiento = `Ayuntamiento de ${nombrePueblo}`;

@@ -1,6 +1,6 @@
 // supabase/functions/enviar-notificaciones/index.ts
 // Edge Function: envía emails de notificación vía Resend.
-//  - tipo "solicitud"    → avisa al Ayuntamiento (ayuntamiento@anso.es) de una nueva solicitud.
+//  - tipo "solicitud"    → avisa al Ayuntamiento (ayunta@anso.es) de una nueva solicitud.
 //  - tipo "confirmada"   → avisa al usuario de que su reserva ha sido aceptada.
 //  - tipo "rechazada"    → avisa al usuario de que su solicitud ha sido rechazada.
 //  - tipo "cancelada"    → avisa al usuario de que el Ayuntamiento ha cancelado su reserva.
@@ -33,7 +33,7 @@ const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
 // Destinatario de las solicitudes y remitente de todos los correos.
 // Se configuran por secretos para que cada pueblo ponga los suyos:
 //   supabase secrets set AYUNTAMIENTO_EMAIL=ayuntamiento@supabase... FROM_EMAIL="..."
-const AYUNTAMIENTO_EMAIL = Deno.env.get("AYUNTAMIENTO_EMAIL") ?? "ayuntamiento@anso.es";
+const AYUNTAMIENTO_EMAIL = Deno.env.get("AYUNTAMIENTO_EMAIL") ?? "ayunta@anso.es";
 const FROM_EMAIL = Deno.env.get("FROM_EMAIL") ?? "Ansó Espacios <noreply@anso.es>";
 
 type TipoNotificacion = "solicitud" | "confirmada" | "rechazada" | "cancelada";
