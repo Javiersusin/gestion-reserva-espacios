@@ -1,0 +1,27 @@
+# MODO DEMO — la web suelta, para probarla en tu PC (tests/README.md).
+#
+# En producción se usa docker-compose.ruta-b.yml (Ruta B del README), que
+# añade Caddy con HTTPS y la une a la base de datos de Supabase.
+#
+#   1. Copia .env.example a .env y rellena el nombre, el CP, el email y las
+#      claves de Supabase (las imprime `npm run local:db`).
+#   2. docker compose up -d --build
+#   3. Abre http://localhost:8080 (o el puerto que indiques en PUERTO)
+#
+# Si cambias el .env, hay que reconstruir: docker compose up -d --build
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_NOMBRE_PUEBLO: ${VITE_NOMBRE_PUEBLO:-Ansó}
+        VITE_CODIGO_POSTAL: ${VITE_CODIGO_POSTAL:-22728}
+        VITE_EMAIL_AYUNTAMIENTO: ${VITE_EMAIL_AYUNTAMIENTO:-ayuntamiento@anso.es}
+        VITE_SITE_URL: ${VITE_SITE_URL:-http://localhost:8080}
+        VITE_SUPABASE_URL: ${VITE_SUPABASE_URL:-}
+        VITE_SUPABASE_ANON_KEY: ${VITE_SUPABASE_ANON_KEY:-}
+    ports:
+      - "${PUERTO:-8080}:80"
+    restart: unless-stopped

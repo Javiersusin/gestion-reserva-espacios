@@ -1,0 +1,55 @@
+name: espacios-anso-tests
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: tests/Dockerfile
+      target: app
+    environment:
+      VITE_SUPABASE_URL: ${SUPABASE_TEST_URL_DOCKER:-http://host.docker.internal:55321}
+      VITE_SUPABASE_ANON_KEY: ${SUPABASE_TEST_ANON_KEY:?Define SUPABASE_TEST_ANON_KEY}
+      VITE_SITE_URL: http://host.docker.internal:5173
+      # Vite bloquea por defecto los Host que no sean localhost.
+      # Se usa host.docker.internal y no "app" porque Chromium aplica HSTS
+      # al nombre corto "app" y redirige la navegación a https.
+      __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS: host.docker.internal
+    ports:
+      - "5173:5173"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:5173').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+      start_period: 5s
+
+  tests:
+    container_name: espacios-anso-tests
+    build:
+      context: ..
+      dockerfile: tests/Dockerfile
+      target: tests
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      PLAYWRIGHT_BASE_URL: http://host.docker.internal:5173
+      SUPABASE_URL: ${SUPABASE_TEST_URL_DOCKER:-http://host.docker.internal:55321}
+      SUPABASE_ANON_KEY: ${SUPABASE_TEST_ANON_KEY:?Define SUPABASE_TEST_ANON_KEY}
+      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_TEST_SERVICE_ROLE_KEY:?Define SUPABASE_TEST_SERVICE_ROLE_KEY}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    command:
+      [
+        "sh",
+        "-c",
+        "npm run test:unit:coverage && npm run test:integration && npm run test:acceptance",
+      ]

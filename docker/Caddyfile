@@ -1,0 +1,29 @@
+# =============================================================================
+# RUTA B — Caddy: HTTPS automático (Let's Encrypt) para la web Y la API
+# =============================================================================
+# El sitio lo define la variable DOMINIO del .env:
+#   DOMINIO=https://tupueblo.es   → producción: Caddy saca el certificado solo
+#   DOMINIO=http://localhost      → prueba local, sin certificado
+#
+# Todo va bajo el MISMO dominio:
+#   /rest/v1  /auth/v1  /storage/v1  /functions/v1  → la API de Supabase
+#   cualquier otra cosa                             → la web del pueblo
+# Al compartir origen no hay CORS que configurar.
+#
+# (Este fichero lo monta docker-compose.ruta-b.yml en /etc/caddy/Caddyfile)
+
+{$DOMINIO} {
+	# Lo que es de Supabase: API, login, fotos y funciones
+	@supabase_api path /auth/v1/* /rest/v1/* /graphql/v1 /realtime/v1/* /storage/v1/* /functions/v1/*
+
+	handle @supabase_api {
+		reverse_proxy http://api-gw:8000
+	}
+
+	# Todo lo demás es la web del pueblo (nginx, con fallback SPA)
+	handle {
+		reverse_proxy http://web:80
+	}
+
+	header -Server
+}

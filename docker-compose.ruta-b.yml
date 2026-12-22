@@ -1,0 +1,63 @@
+# =============================================================================
+# RUTA B — Producción en TU servidor: esta web + Supabase autoalojado
+# =============================================================================
+# Requisitos:
+#   1. El stack oficial de Supabase corriendo (README, paso B5).
+#   2. El .env de esta carpeta relleno (README, paso B8).
+#
+# Arranque:
+#   docker compose -f docker-compose.ruta-b.yml up -d --build
+#
+# Resultado (todo bajo un solo dominio, con HTTPS automático):
+#   https://tupueblo.es              → la web
+#   https://tupueblo.es/rest/v1/...  → la API de Supabase
+#   https://tupueblo.es/auth/v1/...  → el login
+#   https://tupueblo.es/functions/v1/enviar-notificaciones → los emails
+#
+# La red `supabase_default` la crea el compose de Supabase (su docker-compose.yml
+# fija `name: supabase`, así que el nombre es siempre ese). Por eso aquí no se
+# crea: se une a ella como red externa y Caddy habla con `api-gw` sin abrir
+# puertos hacia internet.
+
+services:
+  caddy:
+    container_name: espacios-caddy
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "${PUERTO_HTTP:-80}:80"
+      - "${PUERTO_HTTPS:-443}:443"
+      - "${PUERTO_HTTPS:-443}:443/udp"
+    environment:
+      DOMINIO: ${DOMINIO:-https://localhost}
+    volumes:
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data # certificados de Let's Encrypt
+      - caddy_config:/config
+    depends_on:
+      - web
+
+  web:
+    container_name: espacios-web
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_NOMBRE_PUEBLO: ${VITE_NOMBRE_PUEBLO:-Ansó}
+        VITE_CODIGO_POSTAL: ${VITE_CODIGO_POSTAL:-22728}
+        VITE_EMAIL_AYUNTAMIENTO: ${VITE_EMAIL_AYUNTAMIENTO:-ayuntamiento@anso.es}
+        VITE_SITE_URL: ${VITE_SITE_URL:-}
+        VITE_SUPABASE_URL: ${VITE_SUPABASE_URL:-}
+        VITE_SUPABASE_ANON_KEY: ${VITE_SUPABASE_ANON_KEY:-}
+    restart: unless-stopped
+    expose:
+      - "80"
+
+networks:
+  default:
+    external: true
+    name: ${RED_SUPABASE:-supabase_default}
+
+volumes:
+  caddy_data:
+  caddy_config:

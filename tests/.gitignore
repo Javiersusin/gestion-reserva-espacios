@@ -1,0 +1,10 @@
+# Artefactos generados por la suite
+.generated/
+.migrate.log
+coverage/
+playwright-report/
+test-results/
+
+# Estado local de Supabase CLI (puede contener secretos)
+supabase/.temp/
+supabase/.branches/

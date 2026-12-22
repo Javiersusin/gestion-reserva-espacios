@@ -1,0 +1,21 @@
+.git
+.gitignore
+node_modules
+dist
+.env
+.env.*
+!.env.example
+tests/coverage
+tests/playwright-report
+tests/test-results
+tests/.generated
+tests/.migrate.log
+tests/supabase/.temp
+tests/supabase/.branches
+supabase/.temp
+supabase/.branches
+# Generados por herramientas de documentación/diagramas (pesados)
+.archify
+.agents
+skills-lock.json
+.github
